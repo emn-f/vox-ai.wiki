@@ -1,6 +1,3 @@
-💻 Guia de Instalação Local
-===========================
-
 Este guia descreve o passo a passo para configurar e executar o **VoxAI** na sua máquina local para fins de desenvolvimento e testes.
 
 Pré-requisitos
