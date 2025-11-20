@@ -1,5 +1,3 @@
-# 🛠️ Arquitetura Técnica
-
 O VoxAI opera utilizando uma arquitetura **RAG (Retrieval-Augmented Generation)** simplificada. O fluxo de uma interação funciona da seguinte maneira:
 
 ## 1. Fluxo de Mensagem
