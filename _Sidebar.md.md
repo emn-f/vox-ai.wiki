@@ -1,5 +1,5 @@
 ### Sobre o Vox
-* [[🌈 Bem-vindo à Wiki do VoxAI]]
+* [[🌈 Home]]
 * [[🤝 Missão e Parcerias]]
 * [[🔒 Privacidade e Segurança]]
 
