@@ -1,5 +1,3 @@
-# 🔄 Sincronização da Base de Conhecimento (KB)
-
 Para facilitar a curadoria de conteúdo sem exigir conhecimentos de programação da equipe de humanidades, o VoxAI utiliza um sistema híbrido de gestão de dados.
 
 ## Como funciona
