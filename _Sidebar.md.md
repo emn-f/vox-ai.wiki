@@ -1,13 +1,13 @@
 ### Sobre o Vox
 * [[Home]]
-* [[Missão e Parcerias]]
-* [[Privacidade e Segurança]]
+* [[🤝 Missão e Parcerias]]
+* [[🔒 Privacidade e Segurança]]
 
 ### Documentação Técnica
-* [[Arquitetura do Sistema]]
+* [[🛠️ Arquitetura Técnica]]
 * [[Instalação Local]]
-* [[Fluxo de Sincronização KB]]
-* [[Versionamento e CI CD]]
+* [[🔄 Sincronização da Base de Conhecimento (KB)]]
+* [[🤖 Versionamento e CI CD]]
 
 ### Contribuindo
 * [[Guia de Contribuição]]
