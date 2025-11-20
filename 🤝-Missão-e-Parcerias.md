@@ -1,5 +1,3 @@
-# 🤝 Missão e Parcerias
-
 ## Nossa Missão
 Mitigar a barreira de acesso à informação enfrentada pela comunidade LGBTQIA+, utilizando tecnologia para promover cidadania, respeito e dignidade.
 
