@@ -1,5 +1,3 @@
-# 🤖 Versionamento e CI/CD
-
 O projeto utiliza **GitHub Actions** para automatizar o versionamento semântico, garantindo rastreabilidade entre o código e o ambiente de produção.
 
 ## Estratégia de Branches
