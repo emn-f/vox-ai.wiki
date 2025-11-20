@@ -1,5 +1,3 @@
-# 🔒 Privacidade e Segurança
-
 A segurança e o anonimato dos usuários são pilares fundamentais do projeto Vox.
 
 ## O que coletamos
