@@ -1,5 +1,3 @@
-# 🌈 Bem-vindo à Wiki do VoxAI
-
 O **VoxAI** é um assistente virtual de apoio e informação à comunidade LGBTQIA+, desenvolvido como projeto de extensão da UCSal. Ele une Inteligência Artificial (Google Gemini) com uma base de conhecimento curada para oferecer acolhimento e dados confiáveis.
 
 ### 🚀 O que você encontra aqui?
