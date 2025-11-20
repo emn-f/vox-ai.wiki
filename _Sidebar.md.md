@@ -5,10 +5,10 @@
 
 ### Documentação Técnica
 * [[🛠️ Arquitetura Técnica]]
-* [[Instalação Local]]
+* [[💻 Guia de Instalação Local]]
 * [[🔄 Sincronização da Base de Conhecimento (KB)]]
 * [[🤖 Versionamento e CI CD]]
 
 ### Contribuindo
-* [[Guia de Contribuição]]
-* [[Equipe]]
+* [[🤝 Guia de Contribuição]]
+* [[👥 Equipe VoxAI]]
