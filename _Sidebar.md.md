@@ -11,4 +11,4 @@
 
 ### Contribuindo
 * [[🤝 Guia de Contribuição]]
-* [[👥 Equipe VoxAI]]
+* [[👥 Equipe Vox AI]]

@@ -1,4 +1,4 @@
-O VoxAI opera utilizando uma arquitetura **RAG (Retrieval-Augmented Generation)** simplificada. O fluxo de uma interação funciona da seguinte maneira:
+O Vox AI opera utilizando uma arquitetura **RAG (Retrieval-Augmented Generation)** simplificada. O fluxo de uma interação funciona da seguinte maneira:
 
 ## 1. Fluxo de Mensagem
 1. **Input do Usuário:** O usuário envia uma pergunta via interface Streamlit (`vox_ai.py` e `src/app/chat.py`).

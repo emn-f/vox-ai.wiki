@@ -1,4 +1,4 @@
-Ficamos felizes com seu interesse em contribuir para o VoxAI! O projeto é Open Source e construído colaborativamente.
+Ficamos felizes com seu interesse em contribuir para o Vox AI! O projeto é Open Source e construído colaborativamente.
 
 ## Formas de Contribuir
 

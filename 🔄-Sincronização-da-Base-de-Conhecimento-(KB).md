@@ -1,4 +1,4 @@
-Para facilitar a curadoria de conteúdo sem exigir conhecimentos de programação da equipe de humanidades, o VoxAI utiliza um sistema híbrido de gestão de dados.
+Para facilitar a curadoria de conteúdo sem exigir conhecimentos de programação da equipe de humanidades, o Vox AI utiliza um sistema híbrido de gestão de dados.
 
 ## Como funciona
 1. **Curadoria:** A equipe insere novos temas e respostas em uma planilha do Google Sheets (aba `origin`).
