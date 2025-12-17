@@ -1,5 +1,5 @@
 ### Sobre o Vox
-* [[🏳️‍🌈 Home]]
+* [[🌈 Home]]
 * [[🤝 Missão e Parcerias]]
 * [[🔒 Privacidade e Segurança]]
 
