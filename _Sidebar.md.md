@@ -6,7 +6,7 @@
 ### Documentação Técnica
 * [[🛠️ Arquitetura Técnica]]
 * [[💻 Guia de Instalação Local]]
-* [[🔄 Sincronização da Base de Conhecimento (KB)]]
+* [[🎲 Knowledge Base]]
 * [[🤖 Versionamento e CI CD]]
 
 ### Contribuindo
