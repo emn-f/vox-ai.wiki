@@ -1,25 +1,15 @@
-Para facilitar a curadoria de conteúdo sem exigir conhecimentos de programação da equipe de humanidades, o Vox AI utiliza um sistema híbrido de gestão de dados.
+A gestão da Base de Conhecimento (Knowledge Base) do Vox AI evoluiu de planilhas locais para um banco de dados vetorial robusto no **Supabase**.
 
-## Como funciona
-1. **Curadoria:** A equipe insere novos temas e respostas em uma planilha do Google Sheets (aba `origin`).
-2. **Status:** Os itens novos são marcados com status `Pendente`.
-3. **Automação:**
-   - Diariamente (ou via disparo manual), um **GitHub Action** (`.github/workflows/sync_sheets.yml`) roda o script `scripts/sinc_kb.py`.
-   - O script baixa os itens pendentes, formata para JSON e atualiza o arquivo `data/knowledge_base.json` no repositório.
-   - O script atualiza a planilha, mudando o status para `Sincronizado` e adicionando a data.
-4. **Deploy:** O GitHub detecta a mudança no JSON, faz o commit automático e a nova base de conhecimento entra em vigor.
+## Estrutura Atual (Supabase)
 
-## Estrutura do JSON
-O arquivo `knowledge_base.json` segue o formato:
-```json
-{
-  "kb_version": "0.0.2",
-  "data": [
-    {
-      "id": "vox-kb-001",
-      "tema": "Título do Tema",
-      "descricao": "Conteúdo explicativo...",
-      "referencias": ["Fonte 1", "Fonte 2"]
-    }
-  ]
-}
+Os dados são armazenados na tabela `knowledge_base` do Supabase, que contém:
+
+*   **Tema:** Título do tópico (ex: "O que é PrEP?").
+*   **Descrição:** Texto completo explicativo utilizado como contexto para a IA.
+*   **Embedding:** Vetor gerado (768 dimensões) para busca semântica.
+*   **Referências:** Fontes oficiais da informação.
+*   **Autor:** Responsável pela inserção/curadoria.
+
+## Inserção de Dados
+
+A inserção de novos dados é feita através de scripts de migração ou diretamente via dashboard do Supabase para a equipe de administração. O sistema calcula automaticamente os embeddings necessários no momento da inserção.

@@ -1,4 +1,4 @@
-O **Vox AI** é um assistente virtual de apoio e informação à comunidade LGBTQIA+, desenvolvido como projeto de extensão da UCSal. Ele une Inteligência Artificial (Google Gemini) com uma base de conhecimento curada para oferecer acolhimento e dados confiáveis.
+O **Vox AI** é uma tecnologia social e assistente virtual de apoio e informação à comunidade LGBTQIA+, desenvolvido como projeto open source na UCSal. Ele une Inteligência Artificial (Google Gemini) com uma base de conhecimento vetorial para oferecer acolhimento e dados confiáveis.
 
 ### 🚀 O que você encontra aqui?
 Nesta Wiki, documentamos todo o funcionamento do projeto, desde a filosofia de acolhimento até a engenharia de software por trás do chatbot.

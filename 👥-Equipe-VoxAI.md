@@ -17,6 +17,8 @@ Agradecemos imensamente aos estudantes que contribuíram para a curadoria e cons
 Para assuntos institucionais, dúvidas sobre o projeto ou parcerias:
 * **E-mail:** assistentedeapoiolgbtvox@gmail.com
 * **GitHub:** [@emn-f](https://github.com/emn-f)
+* **Instagram:** [@projetovoxai](https://www.instagram.com/projetovoxai/)
+* **LinkedIn:** [Projeto Vox](https://www.linkedin.com/company/assistentevox) ou [Emanuel Ferreira](https://www.linkedin.com/in/emanuelferreira)
 
 ---
 *Copyright © 2025 Vox AI*
