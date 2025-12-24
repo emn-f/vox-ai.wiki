@@ -4,12 +4,12 @@ Ficamos felizes com seu interesse em contribuir para o Vox AI! O projeto é Open
 
 ### 🐛 Reportando Bugs
 Encontrou um erro ou comportamento inesperado?
-1. Vá para a aba [Issues](https://github.com/emn-f/voxai/issues).
+1. Vá para a aba [issues](https://github.com/emn-f/voxai/issues).
 2. Verifique se o erro já não foi relatado.
-3. Crie uma nova Issue detalhando o problema e, se possível, passos para reproduzi-lo.
+3. Crie uma nova issue detalhando o problema e, se possível, passos para reproduzi-lo.
 
 ### 💡 Sugerindo Melhorias
-Tem uma ideia de nova funcionalidade ou melhoria na interface? Abra uma Issue com a tag `enhancement` para discutirmos.
+Tem uma ideia de nova funcionalidade ou melhoria na interface? Abra uma issue com a tag `enhancement` para discutirmos.
 
 ### 💻 Enviando Código (Pull Request)
 1. Faça um **Fork** deste repositório.

@@ -6,6 +6,6 @@ Nesta Wiki, documentamos todo o funcionamento do projeto, desde a filosofia de a
 ### Links Rápidos
 * **Acesse o Vox:** [assistentevox.streamlit.app](https://assistentevox.streamlit.app/)
 * **Repositório:** [github.com/emn-f/voxai](https://github.com/emn-f/voxai)
-* **Reportar Bug:** [Issues](https://github.com/emn-f/voxai/issues)
+* **Reportar Bug:** [issues](https://github.com/emn-f/voxai/issues)
 
 > "Nossa missão é ser um ponto de apoio digital seguro para pessoas LGBTQIA+, oferecendo informações confiáveis, orientação e acolhimento."
