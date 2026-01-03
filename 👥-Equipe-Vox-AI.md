@@ -1,4 +1,4 @@
-O projeto **Vox: Inteligência Artificial para Inclusão e Cidadania** é liderado por Emanuel Ferreira, estudante de Engenharia de Software da Universidade Católica do Salvador (UCSal).
+O projeto **Vox: Inteligência Artificial para Inclusão e Cidadania** é liderado por Emanuel Ferreira.
 
 ## Coordenação e Desenvolvimento
 * **Emanuel Ferreira** (Líder Técnico / Diretor do Vox)

@@ -18,4 +18,6 @@ Tem uma ideia de nova funcionalidade ou melhoria na interface? Abra uma issue co
 4. Faça o push para a sua branch (`git push origin feature/MinhaNovaFeature`).
 5. Abra um **Pull Request** descrevendo o que foi feito.
 
-> **Dica:** Mantenha o código limpo e siga o estilo dos arquivos existentes (`.py`).
+**Dica:** Mantenha o código limpo e siga o estilo dos arquivos existentes (`.py`).
+
+> Saiba mais em nosso [Guia de Contribuição completo](https://github.com/emn-f/vox-ai?tab=coc-ov-file).

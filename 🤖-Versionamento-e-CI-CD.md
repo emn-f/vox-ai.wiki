@@ -1,20 +1,50 @@
-O projeto utiliza **GitHub Actions** para automatizar o versionamento semântico, garantindo rastreabilidade entre o código e o ambiente de produção.
+# Versionamento e CI/CD
 
-## Estratégia de Branches
-* **`master` (Produção):** Código estável.
-* **`dev` (Desenvolvimento):** Área de testes e novas features.
+O projeto utiliza **GitHub Actions** para automatizar o pipeline de entrega, garantindo segurança (via AI Gatekeeper), versionamento semântico e deploy automatizado.
 
-## Workflows de Tag
-Existem dois workflows principais (`.github/workflows/`):
+## 🌿 Estratégia de Branches
 
-1. **`tag_prod.yml`**:
-   - **Gatilho:** Push na `master`.
-   - **Ação:** Cria automaticamente uma tag `vX.X.X` (incrementando o patch).
-   - **Exemplo:** `v1.0.0` -> `v1.0.1`
+*   **`master` (Produção):** Contém apenas código estável e validado. Todo push aqui dispara um release oficial.
+*   **`dev` (Desenvolvimento):** Área de integração para testes e novas funcionalidades.
 
-2. **`tag_dev.yml`**:
-   - **Gatilho:** Push na `dev`.
-   - **Ação:** Cria uma tag `dev-vX.X.X`.
-   - **Exemplo:** `dev-v0.0.5`
+## 🛡️ AI Gatekeeper (Segurança)
 
-Essa versão é exibida dinamicamente na barra lateral do chat, permitindo saber exatamente qual build está rodando.
+Antes de qualquer código ser integrado, o workflow **Security & Code Review** (`security_review.yml`) é acionado.
+
+*   **Ferramenta:** `scripts/security_check.py`
+*   **Motor:** Gemini 1.5 Flash (via Google Generative AI)
+*   **Função:** Analisa o diff do commit em busca de:
+    *   Vulnerabilidades de segurança (ex: chaves expostas, XSS, Injection).
+    *   Qualidade de código.
+*   **Bloqueio:** Se falhas críticas forem encontradas, o pipeline falha e impede o merge.
+
+## 🚀 Workflows de Automação
+
+Os workflows estão definidos em `.github/workflows/`:
+
+### 1. Production Pipeline (`production_pipeline.yml`)
+**Gatilho:** Push na branch `master`.
+
+O processo é totalmente automatizado:
+1.  **Cálculo de Versão:** Verifica a última tag e incrementa o PATCH (ex: `v1.0.0` -> `v1.0.1`).
+2.  **Changelog:** Gera/Atualiza o `CHANGELOG.md` usando **Git Cliff**, baseado no padrão *Conventional Commits*.
+3.  **Tag e Release:** Cria a tag git e atualiza o repositório.
+
+### 2. Security Review (`security_review.yml`)
+**Gatilho:** Push em `dev`/`master` ou PRs para `master`.
+
+Executa a validação de segurança e qualidade de código com IA.
+
+### 3. Deploy DB (`deploy_db.yml`)
+Responsável por aplicar migrações do Supabase (prod) de forma transacional e atômica.
+
+## 📝 Padrão de Commits
+
+O projeto segue estritamente o **Conventional Commits** para garantir que o *changelog* seja gerado corretamente.
+
+*   `feat`: Nova funcionalidade.
+*   `fix`: Correção de bug.
+*   `chore`: Tarefas de manutenção (ex: atualizar versão, configs).
+*   `docs`: Documentação.
+
+Exemplo: `feat(chat): adiciona suporte a streaming de resposta`

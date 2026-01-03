@@ -50,27 +50,25 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4\. Configuração de Segredos (API Key)
+### 4. Configuração de Segredos (API Keys)
 
-O projeto utiliza o gerenciamento de segredos nativo do Streamlit. Você precisa criar o arquivo de configuração manualmente, pois ele não é versionado por segurança.
+O projeto utiliza o gerenciamento de segredos nativo do Streamlit (`.streamlit/secrets.toml`) e **Supabase** como backend.
 
 1.  Crie uma pasta chamada `.streamlit` na raiz do projeto (se não existir).
-
 2.  Dentro dela, crie um arquivo chamado `secrets.toml`.
+3.  Adicione as seguintes chaves:
 
-3.  Adicione o seguinte conteúdo:
-
-```
+```toml
 # .streamlit/secrets.toml
 
-GEMINI_API_KEY = "COLE_SUA_CHAVE_DO_GEMINI_AQUI"
+GEMINI_API_KEY = "SUA_CHAVE_DO_GOOGLE_AI_STUDIO"
 
-# Opcional: Se for testar o registro de logs no Google Sheets
-# [gcp_service_account]
-# ... suas credenciais JSON do GCP aqui ...
+[supabase]
+url = "SUA_URL_DO_SUPABASE"
+key = "SUA_ANON_KEY_DO_SUPABASE"
 ```
 
-> **Nota:** Se você não configurar as credenciais do GCP, o chat funcionará normalmente, mas os logs das conversas não serão salvos na planilha (o erro será tratado silenciosamente no terminal).
+> **Nota:** Sem essas credenciais, o chat não conseguirá acessar a Base de Conhecimento nem salvar o histórico de conversas.
 
 ### 5\. Executar a Aplicação
 
