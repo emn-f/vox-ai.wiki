@@ -11,8 +11,8 @@ O projeto utiliza **GitHub Actions** para automatizar o pipeline de entrega, gar
 
 Antes de qualquer código ser integrado, o workflow **Security & Code Review** (`security_review.yml`) é acionado.
 
-*   **Ferramenta:** `scripts/security_check.py`
-*   **Motor:** Gemini 1.5 Flash (via Google Generative AI)
+*   **Ferramenta:** `gatekeep/security_check.py`
+*   **Motor:** Google Gemini Flash
 *   **Função:** Analisa o diff do commit em busca de:
     *   Vulnerabilidades de segurança (ex: chaves expostas, XSS, Injection).
     *   Qualidade de código.
