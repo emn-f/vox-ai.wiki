@@ -5,9 +5,11 @@ Pré-requisitos
 
 Antes de começar, certifique-se de ter instalado em sua máquina:
 
--   [**Python 3.10**](https://www.python.org/downloads/ "null") ou superior.
+-   [**Python 3.13**](https://www.python.org/downloads/ "null") ou superior.
 
 -   [**Git**](https://www.google.com/search?q=https://git-scm.com/downloads "null").
+
+-   [**uv**](https://github.com/astral-sh/uv) (gerenciador de pacotes e ambientes Python).
 
 -   Uma chave de API do [**Google Gemini (AI Studio)**](https://aistudio.google.com/ "null").
 
@@ -19,35 +21,39 @@ Passo a Passo
 Abra seu terminal e clone o projeto para sua máquina:
 
 ```
-git clone [https://github.com/emn-f/vox-ai.git](https://github.com/emn-f/vox-ai.git)
+git clone https://github.com/emn-f/vox-ai.git
 cd vox-ai
 ```
 
-### 2\. Criar e Ativar Ambiente Virtual
+### 2\. Criar e Ativar Ambiente Virtual (via `uv`)
 
-É altamente recomendado usar um ambiente virtual (`venv`) para isolar as dependências do projeto e evitar conflitos.
+O projeto utiliza o **`uv`** para gerenciar dependências de forma rápida e segura.
+
+```bash
+# Cria o ambiente virtual
+uv venv
+```
+
+Para ativá-lo:
 
 **No Windows:**
 
-```
-python -m venv .venv
+```bash
 .venv\Scripts\activate
 ```
 
 **No macOS / Linux:**
 
-```
-python3 -m venv .venv
+```bash
 source .venv/bin/activate
 ```
 
-### 3\. Instalar Dependências
+### 3\. Instalar Dependências (Sincronização)
 
-Com o ambiente virtual ativado, instale as bibliotecas listadas no `requirements.txt`:
+Com o ambiente virtual configurado, sincronize o projeto para instalar todas as dependências declaradas no `pyproject.toml` e travadas no `uv.lock`:
 
-```
-pip install --upgrade pip
-pip install -r requirements.txt
+```bash
+uv sync
 ```
 
 ### 4. Configuração de Segredos (API Keys)
@@ -72,10 +78,10 @@ key = "SUA_ANON_KEY_DO_SUPABASE"
 
 ### 5\. Executar a Aplicação
 
-Inicie o servidor do Streamlit:
+Inicie o servidor do Streamlit utilizando o `uv`:
 
-```
-streamlit run vox_ai.py
+```bash
+uv run streamlit run vox_ai.py
 ```
 
 Se tudo estiver correto, o navegador abrirá automaticamente no endereço: `http://localhost:8501`
@@ -83,6 +89,6 @@ Se tudo estiver correto, o navegador abrirá automaticamente no endereço: `http
 🐛 Solução de Problemas Comuns
 ------------------------------
 
--   **Erro de `module not found`:** Verifique se você ativou o ambiente virtual (`.venv`) antes de rodar o comando `streamlit run`.
+-   **Erro de `module not found`:** Verifique se você ativou o ambiente virtual (`.venv`) ou se usou o comando `uv run` para iniciar a aplicação.
 
 -   **Erro de API Key:** Verifique se o arquivo está exatamente em `.streamlit/secrets.toml` e se a chave não contém espaços extras.

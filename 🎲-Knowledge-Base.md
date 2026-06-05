@@ -6,7 +6,7 @@ Os dados são armazenados na tabela `knowledge_base` do Supabase, que contém:
 
 *   **Tema:** Título do tópico (ex: "O que é PrEP?").
 *   **Descrição:** Texto completo explicativo utilizado como contexto para a IA.
-*   **Embedding:** Vetor gerado (768 dimensões) para busca semântica.
+*   **Embedding:** Vetor gerado (1536 dimensões) para busca semântica.
 *   **Referências:** Fontes oficiais da informação.
 *   **Autor:** Responsável pela inserção/curadoria.
 

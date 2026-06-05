@@ -2,6 +2,7 @@ O projeto **Vox: Inteligência Artificial para Inclusão e Cidadania** é lidera
 
 ## Coordenação e Desenvolvimento
 * **Emanuel Ferreira** (Líder Técnico / Diretor do Vox)
+* **Rodrigo Santos** (Desenvolvedor - [@rodrigosantos-eng](https://github.com/rodrigosantos-eng))
 
 ## Colaboradores (Base de Dados Inicial)
 Agradecemos imensamente aos estudantes que contribuíram para a curadoria e construção da primeira versão da nossa base de conhecimento:

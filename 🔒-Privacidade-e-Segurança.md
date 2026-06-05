@@ -13,4 +13,4 @@ Coletamos apenas dados estritamente necessários para a melhoria do modelo, e **
 * Nomes, e-mails ou telefones
 * Cookies de rastreamento externo
 
-> Para detalhes jurídicos, consulte nossa [Política de Privacidade Completa](../blob/master/docs/legal/PRIVACY_POLICY.md) e nossos [Termos de Segurança](..blob/master/docs/legal/TERMS_OF_USE.md) no repositório.
+> Para detalhes jurídicos, consulte nossa [Política de Privacidade Completa](../blob/main/docs/legal/PRIVACY_POLICY.md) e nossos [Termos de Uso](../blob/main/docs/legal/TERMS_OF_USE.md) no repositório.
