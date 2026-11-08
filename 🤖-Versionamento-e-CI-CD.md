@@ -1,57 +1,73 @@
-# Versionamento e CI/CD
+# 🤖 Versionamento e CI/CD — Vox AI v5.1.0
 
-O projeto utiliza **GitHub Actions** para automatizar o pipeline de entrega, garantindo segurança (via AI Gatekeeper), versionamento semântico e deploy automatizado.
+O projeto adota uma infraestrutura madura de integração e entrega contínua (**CI/CD**) baseada no **GitHub Actions** (modernizado com Node 22 LTS), combinando governança estrita de segurança, análise estática de código (SAST), auditoria por IA (AI Gatekeeper) e versionamento semântico totalmente automatizado.
+
+---
 
 ## 🌿 Estratégia de Branches
 
-*   **`main` (Produção):** Contém apenas código estável e validado. Todo push aqui dispara um release oficial.
-*   **`dev` (Desenvolvimento):** Área de integração para testes e novas funcionalidades.
+Adotamos uma ramificação simplificada orientada a entregas contínuas e seguras:
 
-## 🛡️ AI Gatekeeper (Segurança)
+* **`main` (Produção):** Contém exclusivamente código estável, testado e validado. Todo merge nesta branch aciona o pipeline de release, aplicação de migrações no banco e deploy contínuo em produção.
+* **`develop` (Desenvolvimento):** Branch principal de integração. Todas as features e correções partem de branches temáticas (`feat/*`, `fix/*`, `refactor/*`) e são integradas à `develop` via Pull Requests com validações obrigatórias de CI.
 
-Antes de qualquer código ser integrado, o workflow **Security & Code Review** (`security_review.yml`) é acionado.
+---
 
-*   **Ferramenta:** `gatekeep/security_check.py`
-*   **Motor:** Google Gemini Flash
-*   **Função:** Analisa o diff do commit em busca de:
-    *   Vulnerabilidades de segurança (ex: chaves expostas, XSS, Injection).
-    *   Qualidade de código.
-*   **Bloqueio:** Se falhas críticas forem encontradas, o pipeline falha e impede o merge.
+## 🛡️ Barreiras de Segurança (Security Gates)
 
-## 🚀 Workflows de Automação
+Antes que qualquer código alcance a produção ou mesmo o repositório remoto, múltiplos níveis de checagem atuam em cascata:
 
-Os workflows estão definidos em `.github/workflows/`:
+### 1. Pre-Commit & Pre-Push Hooks Locais
+* **Detecção de Segredos:** Script local impede o commit ou push de arquivos contendo chaves, tokens ou credenciais sensíveis (ex: `.env`, `.secrets.toml`).
+* **AI Code Review Local:** Durante o push, o script `gatekeep/security_check.py` analisa o diff utilizando a API do Google Gemini para identificar proativamente vulnerabilidades (injeção, XSS, vazamentos) e avaliar a qualidade.
 
-### 1. Production Pipeline (`production_pipeline.yml`)
-**Gatilho:** Push na branch `main`.
+### 2. Semgrep SAST (`security_semgrep.yml`)
+* Workflow de análise estática de segurança automatizada (*Static Application Security Testing*) que executa a imagem `semgrep/semgrep:1.183.0` em todos os PRs e pushes. Bloqueia merges em caso de padrões de risco de segurança conhecidos no ecossistema Python/Web.
 
-O processo é totalmente automatizado:
-1.  **Cálculo de Versão:** Verifica a última tag e incrementa o PATCH.
-2.  **Changelog:** Gera/Atualiza o `CHANGELOG.md` usando **Git Cliff**, baseado no padrão *Conventional Commits*.
-3.  **Tag e Release:** Cria a tag git e atualiza o repositório.
+### 3. AI Gatekeeper Remoto (`security_review.yml`)
+* Executa o avaliador inteligente em ambiente de CI contra o diff de cada PR submetido, publicando relatório de conformidade diretamente no resumo da execução (`$GITHUB_STEP_SUMMARY`).
 
-### 2. Security Review (`security_review.yml`)
-**Gatilho:** Push em `dev`/`main` ou PRs para `main`.
+---
 
-Executa a validação de segurança e qualidade de código com IA.
+## 🚀 Catálogo de Workflows de CI/CD
 
-### 3. Deploy DB (`deploy_db.yml`)
-Responsável por aplicar migrações do Supabase (prod) de forma transacional e atômica a partir do diretório `supabase/migrations/` a cada atualização na branch `main`.
+Os workflows residem no diretório `.github/workflows/`:
 
-### 4. Deploy Hugging Face Spaces (`deploy_hugging_face.yml`)
-**Gatilho:** Push ou Merge na branch `main`.
-Realiza o deploy contínuo espelhando a aplicação Streamlit diretamente no Hugging Face Spaces.
+| Workflow | Gatilho | Responsabilidade |
+| :--- | :--- | :--- |
+| **`production_pipeline.yml`** | Push em `main` | Executa a suíte de testes unitários com `uv run pytest`, calcula a versão SemVer dinamicamente via `scripts/calc_next_version.py`, gera o `CHANGELOG.md` com **Git Cliff**, cria a tag oficial e publica a release no GitHub. |
+| **`security_review.yml`** | Pushes e PRs (`develop` / `main`) | Executa a inspeção de vulnerabilidades e qualidade via IA no diff das alterações. |
+| **`security_semgrep.yml`** | Pushes e PRs | Varredura profunda de segurança estática com Semgrep SAST. |
+| **`deploy_db.yml`** | Push em `main` | Aplica migrações SQL transacionais e idempotentes no Supabase de produção utilizando o Supabase CLI fixado (`v2.84.2`). |
+| **`deploy_hugging_face.yml`** | Push em `main` | Espelha a versão de produção diretamente no espaço da Hugging Face Spaces (Streamlit SDK). |
+| **`deploy_pages.yml`** | Push em `main` | Constrói e publica o Portal de Transparência e documentação no GitHub Pages. |
+| **`supabase_keepalive.yml`** | Cron agendado | Executa requisições de heartbeat no Supabase para garantir que a instância permaneça ativa e aquecida. |
+| **`supabase_backup.yml`** | Cron agendado | Realiza backups periódicos do banco relacional e da base vetorial do Supabase. |
+| **`manual_release.yml`** | `workflow_dispatch` | Permite o disparo manual de um ciclo completo de release e cálculo de tag quando necessário. |
 
-### 5. Deploy Portal de Transparência (`deploy_pages.yml`)
-Automatiza o build e publicação do portal público de transparência (Dashboard e Changelogs) no GitHub Pages.
+---
 
-## 📝 Padrão de Commits
+## 🏷️ Versionamento Semântico Dinâmico (SemVer)
 
-O projeto segue estritamente o **Conventional Commits** para garantir que o *changelog* seja gerado corretamente.
+O cálculo de versões é determinado dinamicamente pelo histórico de commits desde a última tag, respeitando a especificação [SemVer 2.0.0](https://semver.org/):
 
-*   `feat`: Nova funcionalidade.
-*   `fix`: Correção de bug.
-*   `chore`: Tarefas de manutenção (ex: atualizar versão, configs).
-*   `docs`: Documentação.
+* **MAJOR (`vX.0.0`):** Disparado quando há breaking change identificada por `!:` no prefixo do tipo ou rodapé com `BREAKING CHANGE:`.
+* **MINOR (`v0.X.0`):** Disparado quando há novas funcionalidades (`feat:`).
+* **PATCH (`v0.0.X`):** Disparado quando o conjunto de alterações envolve apenas correções de bugs (`fix:`), melhorias internas (`chore:`, `refactor:`, `perf:`) ou documentação (`docs:`).
 
-Exemplo: `feat(chat): adiciona suporte a streaming de resposta`
+O `CHANGELOG.md` é gerado automaticamente pelo **Git Cliff** com base no arquivo de configuração `cliff.toml`, organizando seções padronizadas com correções no topo para máxima visibilidade dos impactos aos usuários.
+
+---
+
+## 📝 Padrão de Commits (Conventional Commits)
+
+Todas as contribuições devem aderir estritamente à convenção:
+
+* `feat(escopo)`: Nova funcionalidade.
+* `fix(escopo)`: Correção de bug.
+* `docs(escopo)`: Alterações exclusivamente em documentação.
+* `refactor(escopo)`: Refatoração de código sem alteração de comportamento externo.
+* `chore(escopo)`: Tarefas rotineiras, dependências ou infraestrutura.
+* `test(escopo)`: Adição ou refatoração de testes automatizados.
+
+> ⚠️ **Regra Fundamental de Engenharia:** Nunca utilize a flag `--no-verify` ao realizar commits ou pushes no repositório. As verificações do pre-commit e pre-push são vitais para a integridade da segurança e compliance do projeto.
